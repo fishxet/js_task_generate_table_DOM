@@ -354,7 +354,28 @@ const people = [
   },
 ];
 
-// eslint-disable-next-line no-console
-console.log(people); // you can remove it
+const fields = ['name', 'sex', 'born', 'died'];
+const table = document.querySelector('.dashboard');
 
-// write your code here
+people.forEach((item) => {
+  const tableRow = document.createElement('tr');
+  const cellAge = document.createElement('td');
+  const cellCentury = document.createElement('td');
+
+  fields.forEach((field) => {
+    const tableCell = document.createElement('td');
+
+    if (field === 'sex') {
+      tableCell.textContent = item[field] === 'f' ? 'Female' : 'Male';
+    } else {
+      tableCell.textContent = item[field];
+    }
+
+    tableRow.appendChild(tableCell);
+  });
+  cellAge.textContent = item.died - item.born;
+  cellCentury.textContent = `${Math.ceil(item.died / 100)}`;
+  tableRow.appendChild(cellAge);
+  tableRow.appendChild(cellCentury);
+  table.appendChild(tableRow);
+});
