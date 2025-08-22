@@ -354,28 +354,32 @@ const people = [
   },
 ];
 
-const fields = ['name', 'sex', 'born', 'died'];
 const table = document.querySelector('.dashboard');
+const formatSex = (item) => {
+  return item === 'f' ? 'Female' : 'Male';
+};
+const formatCentury = (item) => {
+  return Math.ceil(item / 100);
+};
 
 people.forEach((item) => {
   const tableRow = document.createElement('tr');
-  const cellAge = document.createElement('td');
-  const cellCentury = document.createElement('td');
 
-  fields.forEach((field) => {
+  const cells = [
+    item.name,
+    formatSex(item.sex),
+    item.born,
+    item.died,
+    item.died - item.born,
+    formatCentury(item.died),
+  ];
+
+  cells.forEach((cell) => {
     const tableCell = document.createElement('td');
 
-    if (field === 'sex') {
-      tableCell.textContent = item[field] === 'f' ? 'Female' : 'Male';
-    } else {
-      tableCell.textContent = item[field];
-    }
-
+    tableCell.textContent = cell;
     tableRow.appendChild(tableCell);
   });
-  cellAge.textContent = item.died - item.born;
-  cellCentury.textContent = `${Math.ceil(item.died / 100)}`;
-  tableRow.appendChild(cellAge);
-  tableRow.appendChild(cellCentury);
+
   table.appendChild(tableRow);
 });
